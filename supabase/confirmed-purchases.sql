@@ -48,6 +48,7 @@ begin
    insert into amour_private.meta_orders(reference,attribution)
    values(ref,jsonb_strip_nulls(jsonb_build_object(
      'client_user_agent',payload#>>'{meta,ua}', 'fbp',payload#>>'{meta,fbp}', 'fbc',payload#>>'{meta,fbc}',
+     'site',case when payload#>>'{meta,site}'='amourkids.vercel.app' then 'amourkids.vercel.app' end,
      'path',payload#>>'{meta,path}')));
  end if;
  return ref;
@@ -73,13 +74,14 @@ revoke all on function amour_private.record_confirmation() from public,anon,auth
 create trigger meta_confirmed after update of status on public.orders for each row
  when (old.status is distinct from new.status) execute function amour_private.record_confirmation();
 
-create function amour_private.purchase_event(o public.orders,m amour_private.meta_orders)
+create or replace function amour_private.purchase_event(o public.orders,m amour_private.meta_orders)
 returns jsonb language sql stable security invoker set search_path='' as $$
 select jsonb_build_object(
  'event_name','Purchase','event_id','confirmed-'||o.reference,
  'event_time',floor(extract(epoch from m.confirmed_at))::bigint,'action_source','website',
- 'event_source_url','https://amourkids.netlify.app'||(m.attribution->>'path'),
- 'user_data',(m.attribution-'path')||jsonb_build_object(
+ 'event_source_url',(case when m.attribution->>'site'='amourkids.vercel.app'
+     then 'https://amourkids.vercel.app' else 'https://amourkids.netlify.app' end)||(m.attribution->>'path'),
+ 'user_data',(m.attribution-'path'-'site')||jsonb_build_object(
    'ph',jsonb_build_array(encode(sha256(convert_to('213'||substr(o.phone,2),'UTF8')),'hex'))),
  'custom_data',jsonb_build_object('currency','DZD','value',o.subtotal,'order_id',o.reference,
  'content_type','product','contents',(select jsonb_agg(jsonb_build_object('id',i->>'id','quantity',(i->>'qty')::int)) from jsonb_array_elements(o.items)i),

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { createHash } from "node:crypto";
 import { communes } from "../supabase/functions/amour-checkout/communes.js";
-import { validate } from "../server/store.js";
+import { body, validate } from "../server/store.js";
 const base = {
   request_id: crypto.randomUUID(),
   name: "Local Test",
@@ -45,6 +45,31 @@ test("Commune coverage and strict server validation", () => {
   );
   assert.equal(
     validate({ ...base, meta: { ...meta, path: "/admin" } }).meta,
+    undefined,
+  );
+});
+test("Checkout takes the production site from the request host only", async () => {
+  const vercel = "amourkids.vercel.app";
+  const parse = (host, site) =>
+    body({
+      headers: {
+        host,
+        "x-forwarded-host": vercel,
+        "content-type": "application/json",
+        "user-agent": "Test browser",
+      },
+      body: { ...base, meta: { ...meta, site } },
+    });
+  const order = await parse(vercel, "other.example");
+  assert.equal(order.meta.site, vercel);
+  assert.equal(order.meta.ua, "Test browser");
+  assert.equal(validate(order).meta.site, vercel);
+  assert.equal(
+    (await parse("amourkids.netlify.app", vercel)).meta.site,
+    undefined,
+  );
+  assert.equal(
+    (await parse("amourkids-preview.vercel.app", vercel)).meta,
     undefined,
   );
 });
@@ -105,13 +130,17 @@ test("Meta delivery is opt-in, confirmation-only, retryable, and idempotent", as
     await run("update orders set status='shipped' where status='confirmed'");
     assert.deepEqual(await stamp(), initial);
     await place(meta);
+    const source = await one(
+      "select amour_private.purchase_event(o,m)->>'event_source_url' as url from public.orders o join amour_private.meta_orders m using (reference)",
+    );
+    assert.equal(source.url, "https://amourkids.netlify.app/toy/book");
     await run("update orders set status='cancelled' where status='pending'");
     assert.equal(await count(), 1);
     assert.equal(
       await one("select * from amour_private.meta_orders"),
       undefined,
     );
-    const ref = await place(meta);
+    const ref = await place({ ...meta, site: "amourkids.vercel.app" });
     const worker = "select amour_private.send_purchases()";
     await run(worker);
     assert.equal(
@@ -156,6 +185,11 @@ test("Meta delivery is opt-in, confirmation-only, retryable, and idempotent", as
     assert.deepEqual(calls[0], calls[1]);
     const event = calls[0].body.data[0];
     assert.equal(event.event_name, "Purchase");
+    assert.equal(
+      event.event_source_url,
+      "https://amourkids.vercel.app/toy/book",
+    );
+    assert.equal(event.user_data.site, undefined);
     assert.equal(event.event_id, "confirmed-" + ref);
     assert.equal(event.custom_data.value, 14400);
     assert.equal(event.custom_data.currency, "DZD");

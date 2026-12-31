@@ -12,6 +12,7 @@ function attribution(meta) {
     typeof s === "string" && pattern.test(s) ? s : undefined;
   return {
     consent: true,
+    ...(meta.site === "amourkids.vercel.app" ? { site: meta.site } : {}),
     path: meta.path,
     ua: meta.ua.slice(0, 512),
     fbp: clean(meta.fbp, /^fb\.\d\.\d{13}\.\d{1,24}$/),

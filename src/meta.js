@@ -4,7 +4,8 @@ const preference = "amour-meta-v1";
 const restricted = () => navigator.globalPrivacyControl === true;
 export function canMeasure(path) {
   return (
-    location.origin === "https://amourkids.netlify.app" &&
+    (location.origin === "https://amourkids.netlify.app" ||
+      location.origin === "https://amourkids.vercel.app") &&
     /^\/(?:toy\/[a-z0-9-]+|checkout)?$/.test(path) &&
     !restricted() &&
     !/access_token|refresh_token|token_hash|[?&]code=/i.test(location.href)

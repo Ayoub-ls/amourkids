@@ -88,12 +88,14 @@ export async function body(req) {
   }
   const data = typeof input === "string" ? JSON.parse(input) : input;
   if (data?.meta?.consent === true) {
-    if (
-      req.headers.host === "amourkids.netlify.app" ||
-      req.headers["x-forwarded-host"] === "amourkids.netlify.app"
-    )
+    const host = req.headers.host?.toLowerCase();
+    const vercel = host === "amourkids.vercel.app";
+    if (host === "amourkids.netlify.app" || vercel) {
+      // Ignore any site supplied in the checkout form or forwarded headers.
+      delete data.meta.site;
+      if (vercel) data.meta.site = host;
       data.meta.ua = req.headers["user-agent"];
-    else delete data.meta;
+    } else delete data.meta;
   }
   return validate(data);
 }
