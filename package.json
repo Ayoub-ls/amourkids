@@ -1,30 +1,36 @@
 {
-  "name": "my-ecommerce",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "amourkids",
+  "version": "1.0.0",
+  "description": "",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "offline": "vite build --mode offline",
+    "test": "node --test tests/*.test.js",
+    "media": "node --env-file=.env scripts/media.js",
+    "test:browser": "npm run offline && node tests/browser.js",
+    "test:dashboard": "node tests/dashboard.js"
   },
+  "type": "module",
   "dependencies": {
-    "@supabase/supabase-js": "^2.115.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "lucide-react": "^1.41.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.3",
-    "tailwindcss": "^4.3.3"
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.1.0",
-    "oxlint": "^1.79.0",
-    "vite": "^8.2.2"
+    "@electric-sql/pglite": "^0.6.4",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
   }
 }

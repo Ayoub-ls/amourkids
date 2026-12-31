@@ -1,58 +1,24 @@
 <!doctype html>
-<html lang="fr">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Basic page info -->
-  <title>AmourShop - التجارة الإلكترونية و الدفع عند الاستلام</title>
-  <meta name="description" content="منتجات مختارة بعناية، الدفع عند الاستلام، التوصيل لكل الولايات" />
-
-  <!-- Open Graph (WhatsApp, Telegram, Facebook, Instagram) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AmourShop" />
-  <meta property="og:title" content="AmourShop - التجارة الإلكترونية و الدفع عند الاستلام" />
-  <meta property="og:description" content="منتجات مختارة بعناية، الدفع عند الاستلام، التوصيل لكل الولايات" />
-  <meta property="og:image" content="https://amourkids.vercel.app/logo.png" />
-  <meta property="og:url" content="https://amourkids.vercel.app" />
-
-  <!-- Twitter/X card (harmless even if you don't use Twitter) -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="AmourShop - التجارة الإلكترونية و الدفع عند الاستلام" />
-  <meta name="twitter:description" content="منتجات مختارة بعناية، الدفع عند الاستلام، التوصيل لكل الولايات" />
-  <meta name="twitter:image" content="https://amourkids.vercel.app/logo.png" />
-
-  <!-- Favicon / app icon -->
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" href="/logo.png" />
-  <script>
-    !function (f, b, e, v, n, t, s) {
-      if (f.fbq) return; n = f.fbq = function () {
-        n.callMethod ?
-          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-      };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-      n.queue = []; t = b.createElement(e); t.async = !0;
-      t.src = v; s = b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t, s)
-    }(window, document, 'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-    // Both IDs receive every event fired by <PixelTracker />. Leave the
-    // second value empty until a second pixel has been configured.
-    ['%VITE_META_PIXEL_ID%', '%VITE_META_PIXEL_ID_2%']
-      .filter(function (id) { return id && !id.startsWith('%VITE_'); })
-      .forEach(function (id) { fbq('init', id); });
-    /* No fbq('track','PageView') here on purpose: <PixelTracker /> fires it on
-       every route change, including the first load. Adding it here too would
-       double-count the first page view. */
-  </script>
-</head>
-
-<body>
-  <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=%VITE_META_PIXEL_ID%&ev=PageView&noscript=1" /></noscript>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+<html lang="ar-DZ" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#097970" />
+    <title>AmourKids | ألعاب تعليمية</title>
+    <meta
+      name="description"
+      content="اكتشفي ألعاب تعليمية على حساب واش يحبّ صغيرك. AmourKids, jeux éducatifs en Algérie."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff7847' d='M20 36C-20 9 10-6 20 10C30-6 60 9 20 36'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

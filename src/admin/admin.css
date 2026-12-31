@@ -1,0 +1,945 @@
+.ak {
+  --edge: #e1e7eb;
+  --sub: #647487;
+  --rail: 232px;
+  --gap: 20px;
+  --pad: clamp(20px, 3vw, 52px);
+  background: #f6f8fa;
+  min-height: 100dvh;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.ak h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+.ak h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.ak h3 {
+  font-size: 16px;
+}
+.ak small,
+.ak p {
+  color: var(--sub);
+  font-weight: 600;
+}
+.ak small {
+  display: block;
+  font-size: 12px;
+}
+.ak svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.ak .mobile,
+.ak .shade {
+  display: none;
+}
+.ak .rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  background: white;
+  border-right: 1px solid var(--edge);
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: auto;
+  z-index: 5;
+}
+.ak .brandrow,
+.ak .account,
+.ak .railItem,
+.ak .aBtn,
+.ak .aLink,
+.ak .titleRow,
+.ak .adBar,
+.ak .adTools,
+.ak .trail,
+.ak .mode,
+.ak .metric > div,
+.ak .adHeading,
+.ak .legend button,
+.ak .split,
+.ak .adFoot,
+.ak .filtersRow,
+.ak .rowName,
+.ak .status,
+.ak .editorLine,
+.ak .recipient > *:not(b),
+.ak .editFooter > div,
+.ak .toast,
+.ak .toggle,
+.ak .upload {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.ak .brandrow {
+  padding: 29px 12px 22px;
+  justify-content: space-between;
+}
+.ak .logo span {
+  font-size: 34px;
+}
+.ak .logo svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.ak .menuLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #778394;
+  font-weight: 850;
+  padding: 18px 13px 6px;
+}
+.ak .railItem {
+  border-radius: 10px;
+  gap: 13px;
+  min-height: 45px;
+  padding: 0 13px;
+  font-size: 15px;
+  font-weight: 750;
+  color: #526578;
+}
+.ak .railItem b,
+.ak .railItem svg + svg,
+.ak .account button,
+.ak .adTools,
+.ak .legend b {
+  margin-left: auto;
+}
+.ak .railItem b {
+  background: #fff0d8;
+  color: #945009;
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 1px 7px;
+}
+.ak .railItem:hover,
+.ak .refresh:hover,
+.ak .legend button:hover,
+.ak .adScroll tbody tr:hover {
+  background: #f4f9f8;
+}
+.ak .railItem.selected {
+  background: #e1f6f1;
+  color: #007469;
+  font-weight: 850;
+}
+.ak .pushDown {
+  flex: 1;
+  min-height: 50px;
+}
+.ak .account {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+  padding: 20px 2px 26px;
+  font-size: 13px;
+}
+.ak .account span,
+.ak .glyph,
+.ak .refresh,
+.ak .ring,
+.ak .ring div {
+  display: grid;
+  place-items: center;
+}
+.ak .account span {
+  background: #e9f1ff;
+  color: #455d87;
+  border-radius: 50%;
+  min-width: 36px;
+  height: 36px;
+  font-weight: 850;
+}
+.ak .account div {
+  min-width: 0;
+}
+.ak .account small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ak .account button,
+.ak .refresh {
+  color: var(--sub);
+  padding: 5px;
+}
+.ak .admain {
+  margin-left: var(--rail);
+}
+.ak .adBar {
+  background: white;
+  padding: 0 var(--pad);
+  height: 68px;
+  border-bottom: 1px solid var(--edge);
+}
+.ak .trail {
+  color: var(--sub);
+}
+.ak .trail b {
+  color: var(--ink);
+}
+.ak .trail svg,
+.ak .mode svg,
+.ak .aLink svg,
+.ak .recipient svg {
+  width: 15px;
+  height: 15px;
+}
+.ak .mode,
+.ak .status {
+  background: #e4f7ee;
+  color: #087264;
+  font-weight: 800;
+  font-size: 12px;
+  gap: 6px;
+  border-radius: 100px;
+  padding: 6px 12px;
+}
+.ak .mode.test {
+  color: #975012;
+  background: #fff3df;
+}
+.ak .refresh {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.ak .spin {
+  animation: akspin 0.9s linear infinite;
+}
+@keyframes akspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ak .adBody {
+  max-width: 1500px;
+  margin: auto;
+  padding: 30px var(--pad) 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.ak .titleRow,
+.ak .adHeading,
+.ak .adFoot,
+.ak .filtersRow,
+.ak .editorLine {
+  justify-content: space-between;
+}
+.ak .titleRow {
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.ak .titleRow p {
+  margin-top: 5px;
+}
+.ak form {
+  display: block;
+  margin: 0;
+}
+.ak :is(input, textarea, select),
+.ak .aBtn {
+  padding: 0 12px;
+  border: 1px solid #d6dfe4;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  min-height: 40px;
+  box-shadow: 0 1px 2px #192e4d06;
+  border-radius: 10px;
+  margin: 0;
+}
+.ak select {
+  width: auto;
+  padding-right: 9px;
+}
+.ak label {
+  font-size: 13px;
+  display: block;
+  min-width: 0;
+}
+.ak label :is(input, select, textarea) {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ak label textarea {
+  padding: 9px;
+  min-height: 106px;
+  resize: vertical;
+}
+.ak input:disabled {
+  background: #f2f5f7;
+}
+.ak .aBtn {
+  font-weight: 800;
+  justify-content: center;
+  padding: 0 16px;
+}
+.ak .aBtn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.ak .mainBtn {
+  background: var(--teal);
+  color: white;
+  border-color: transparent;
+}
+.ak .mainBtn:hover {
+  background: #006257;
+  color: white;
+}
+.ak .aLink,
+.ak .rowName {
+  color: var(--teal);
+  font-weight: 800;
+  text-align: left;
+}
+.ak .aLink:hover,
+.ak .rowName:hover {
+  text-decoration: underline;
+}
+.ak .range,
+.ak .find {
+  position: relative;
+}
+.ak .range svg,
+.ak .find svg {
+  position: absolute;
+  left: 13px;
+  top: 11px;
+  pointer-events: none;
+  color: var(--sub);
+}
+.ak .range select,
+.ak .find input {
+  padding-left: 40px;
+}
+.ak .admCard {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  box-shadow:
+    0 2px 4px #182f4304,
+    0 4px 15px #182f4302;
+}
+.ak .metrics,
+.ak .insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.ak .metric {
+  text-align: left;
+  padding: 18px 20px;
+  color: #455669;
+  font-weight: 800;
+}
+.ak .metric:hover {
+  border-color: #a1c9c4;
+  transform: translateY(-2px);
+}
+.ak .metric strong {
+  display: block;
+  font-size: clamp(22px, 2vw, 31px);
+  letter-spacing: -0.8px;
+  font-weight: 850;
+  color: var(--ink);
+  margin: 10px 0 1px;
+  line-height: 1.25;
+}
+.ak .glyph {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.ak .mint {
+  background: #ddf7ef;
+  color: #008979;
+}
+.ak .lilac {
+  background: #efebff;
+  color: #7954c6;
+}
+.ak .honey {
+  background: #fff2d6;
+  color: #bd7409;
+}
+.ak .rose {
+  background: #ffebe8;
+  color: #d65547;
+}
+.ak .insights {
+  grid-template-columns: 1.55fr minmax(350px, 1fr);
+}
+.ak .adHeading {
+  padding: 20px 23px 16px;
+}
+.ak .chart {
+  position: relative;
+  margin: 8px 40px 44px 63px;
+  height: 184px;
+}
+.ak .chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ak .gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #dee5ea;
+}
+.ak .gridline span {
+  position: absolute;
+  right: calc(100% + 13px);
+  transform: translateY(-50%);
+  color: var(--sub);
+  font-size: 12px;
+}
+.ak .dayPoint {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform: translateX(-50%);
+  transition: none;
+}
+.ak .dayPoint i,
+.ak .dayPoint small,
+.ak .dayPoint strong {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+}
+.ak .dayPoint i {
+  background: white;
+  border: 2.5px solid #00877a;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+.ak .dayPoint small {
+  bottom: -22px;
+  transform: translateX(-50%);
+}
+.ak .dayPoint:focus,
+.ak .dayPoint:hover {
+  z-index: 1;
+}
+.ak .dayPoint strong {
+  background: var(--ink);
+  color: white;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.ak .split {
+  padding: 9px 24px 22px;
+  justify-content: space-evenly;
+  gap: clamp(18px, 2vw, 36px);
+}
+.ak .confirmationCount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e4efec;
+  color: #126658;
+  font-size: 14px;
+  padding: 13px 23px;
+}
+.ak .ring {
+  width: 46%;
+  max-width: 173px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.ak .ring div {
+  width: 77%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  align-content: center;
+}
+.ak .ring b {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.ak .legend {
+  flex: 1;
+  max-width: 215px;
+}
+.ak .legend button {
+  width: 100%;
+  padding: 7px 4px;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #516173;
+}
+.ak .legend b {
+  color: var(--ink);
+  font-weight: 850;
+}
+.ak .legend i,
+.ak .status i {
+  display: block;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+}
+.ak .adScroll {
+  overflow: auto;
+  border-radius: 0 0 17px 17px;
+}
+.ak table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.ak :is(th, td) {
+  padding: 13px 22px;
+  border-top: 1px solid #edf0f2;
+}
+.ak th {
+  color: var(--sub);
+  font-weight: 750;
+  font-size: 13px;
+  background: #f8fafb;
+  padding-block: 10px;
+}
+.ak tbody tr {
+  cursor: pointer;
+}
+.ak td:last-child {
+  width: 1%;
+  color: #92a1af;
+}
+.ak td small {
+  margin-top: 3px;
+}
+.ak .rowName img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.ak .rowName span {
+  color: var(--ink);
+}
+.ak .status {
+  display: inline-flex;
+  padding: 4px 10px;
+}
+.ak .status i {
+  width: 6px;
+  height: 6px;
+}
+.ak .pending {
+  background: #fff3dc;
+  color: #96540a;
+}
+.ak .confirmed {
+  background: #f0edff;
+  color: #6a52b1;
+}
+.ak .shipped {
+  background: #e7f3ff;
+  color: #21699f;
+}
+.ak .cancelled,
+.ak .low {
+  color: #ba4035;
+  background: #ffebe8;
+}
+.ak .returned,
+.ak .inactive {
+  background: #edf1f5;
+  color: #58687c;
+}
+.ak .low {
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.ak .filtersRow,
+.ak .adFoot {
+  padding: 18px 22px;
+}
+.ak .find {
+  width: min(100%, 340px);
+}
+.ak .adFoot {
+  border-top: 1px solid var(--edge);
+  color: var(--sub);
+}
+.ak .emptyRows,
+.ak .problem {
+  text-align: center;
+  color: var(--sub);
+  padding: 55px 12px;
+}
+.ak .problem p {
+  margin: 10px;
+}
+.ak .problem button {
+  margin: auto;
+}
+.ak.admCenter {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at top left, #d9f4ee, transparent 55%),
+    radial-gradient(ellipse at bottom right, #fff0de, transparent 55%), #f8fafb;
+  padding: 18px;
+}
+.ak .login {
+  width: min(100%, 424px);
+  padding: 38px 32px;
+  text-align: center;
+  box-shadow: 0 16px 55px #182f430d;
+}
+.ak .login h1 {
+  margin: 32px 0 6px;
+  font-size: 26px;
+}
+.ak .login form {
+  margin: 24px 0 15px;
+  text-align: left;
+}
+.ak .login label {
+  margin: 16px 0;
+}
+.ak .login .aBtn,
+.ak .login input {
+  width: 100%;
+  min-height: 46px;
+}
+.ak .login .aLink {
+  margin: auto;
+}
+.ak .login .trial {
+  margin-top: 24px;
+}
+.ak .login p[role] {
+  margin-bottom: 12px;
+  color: var(--teal);
+}
+.ak .adminDrawer {
+  padding: 0;
+  width: min(520px, 100%);
+  height: 100dvh;
+  background: white;
+  overflow: hidden;
+}
+.ak .adminDrawer form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0;
+}
+.ak .adminDrawer .adHeading {
+  border-bottom: 1px solid var(--edge);
+}
+.ak .adminDrawer .adHeading button,
+.ak .editorLine button {
+  padding: 6px;
+}
+.ak .editBody {
+  overflow-y: auto;
+  flex: 1;
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ak .editBody > * {
+  flex: none;
+}
+.ak .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.ak .recipient {
+  padding: 16px;
+  border-radius: 12px;
+  background: #f4f8fa;
+  overflow-wrap: anywhere;
+}
+.ak .recipient b {
+  font-size: 17px;
+}
+.ak .recipient > * {
+  margin: 6px 0;
+}
+.ak .recipient a {
+  color: var(--teal);
+}
+.ak .editorLine b {
+  white-space: nowrap;
+}
+.ak .editorLine.total {
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+.ak .editorLine.total b {
+  font-size: 17px;
+}
+.ak .editFooter {
+  padding: 16px 22px max(env(safe-area-inset-bottom), 16px);
+  border-top: 1px solid var(--edge);
+}
+.ak .editFooter p {
+  color: #ad3026;
+  margin-bottom: 8px;
+}
+.ak .editFooter > div {
+  justify-content: flex-end;
+}
+.ak .toggle {
+  font-size: 14px;
+  cursor: pointer;
+}
+.ak .toggle input {
+  accent-color: var(--teal);
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  margin: 0;
+}
+.ak .previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ak .previews div {
+  position: relative;
+}
+.ak .previews img {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.ak .previews button {
+  background: white;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+.ak .upload {
+  position: relative;
+  border: 1px dashed #79bbb2;
+  justify-content: center;
+  padding: 10px 6px;
+  color: var(--teal);
+  border-radius: 10px;
+}
+.ak .upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.ak .upload:focus-within {
+  outline: 2px solid var(--teal);
+}
+.ak .toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: white;
+}
+@media (max-width: 1200px) {
+  .ak {
+    --rail: 211px;
+    --gap: 14px;
+    --pad: 22px;
+  }
+  .ak .metric {
+    padding: 15px;
+  }
+  .ak .split {
+    padding-inline: 14px;
+  }
+  .ak :is(td, th) {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 1040px) {
+  .ak {
+    --rail: 240px;
+  }
+  .ak .admain {
+    margin: 0;
+  }
+  .ak .rail {
+    display: none;
+  }
+  .ak .rail.isOpen {
+    display: flex;
+  }
+  .ak .mobile {
+    display: grid;
+    place-items: center;
+    padding: 7px;
+  }
+  .ak .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #122e4355;
+    z-index: 4;
+  }
+}
+@media (max-width: 820px) {
+  .ak .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ak .insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ak .trail {
+    display: none;
+  }
+  .ak .adBar {
+    height: 58px;
+  }
+  .ak .adBody {
+    padding-top: 20px;
+  }
+  .ak .filtersRow {
+    padding: 14px;
+  }
+  .ak .adminDrawer input,
+  .ak .adminDrawer select,
+  .ak .adminDrawer textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 570px) {
+  .ak {
+    --pad: 14px;
+    --gap: 11px;
+  }
+  .ak h1 {
+    font-size: 26px;
+  }
+  .ak .metric {
+    padding: 12px;
+  }
+  .ak .metric > div {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .ak .metric strong {
+    font-size: 21px;
+  }
+  .ak .glyph {
+    width: 28px;
+    height: 28px;
+  }
+  .ak .metric small {
+    font-size: 11px;
+  }
+  .ak .dayPoint small {
+    font-size: 10px;
+  }
+  .ak .chart {
+    margin: 4px 27px 36px 44px;
+    height: 155px;
+  }
+  .ak .dayPoint:nth-of-type(even) small {
+    display: none;
+  }
+  .ak .adHeading {
+    padding: 16px;
+  }
+  .ak .titleRow {
+    gap: 14px;
+  }
+  .ak .titleRow p {
+    font-size: 13px;
+  }
+  .ak .adScroll table {
+    font-size: 13px;
+  }
+  .ak :is(td, th) {
+    padding: 12px;
+  }
+  .ak .adScroll td:first-child,
+  .ak .adScroll th:first-child {
+    position: sticky;
+    left: 0;
+    background: white;
+    box-shadow: 1px 0 #eef2f3;
+    white-space: normal;
+    min-width: 116px;
+    max-width: 164px;
+    overflow-wrap: anywhere;
+  }
+  .ak .rowName img {
+    display: none;
+  }
+  .ak .two {
+    gap: 9px;
+  }
+  .ak .editBody {
+    padding: 16px;
+  }
+  .ak .login {
+    padding: 30px 20px;
+  }
+  .ak .filtersRow {
+    flex-wrap: wrap;
+  }
+  .ak .find {
+    width: 100%;
+  }
+  .ak .filtersRow select {
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .ak .metric > div {
+    display: block;
+  }
+  .ak .glyph {
+    margin-bottom: 7px;
+  }
+  .ak .metric strong {
+    font-size: 18px;
+  }
+  .ak .split {
+    gap: 12px;
+  }
+  .ak .two {
+    grid-template-columns: 1fr;
+  }
+}
